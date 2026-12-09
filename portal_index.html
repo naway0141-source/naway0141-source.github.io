@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>てまごりゲーム集 | TEMAGORI GAMES</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #050914; color: #eaf2ff;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  #bg { position: fixed; inset: 0; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 56px 20px 40px; }
+  header { text-align: center; margin-bottom: 44px; }
+  header h1 {
+    margin: 0 0 8px; font-size: clamp(30px, 6vw, 48px); letter-spacing: 0.12em;
+    text-shadow: 0 0 24px rgba(150, 190, 255, 0.85);
+  }
+  header .sub { color: #9fc0ff; letter-spacing: 0.35em; font-size: clamp(11px, 2.4vw, 14px); }
+  header p { color: #c9dbff; margin-top: 18px; line-height: 1.9; font-size: 15px; }
+  .grid {
+    display: grid; gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(10, 18, 40, 0.72);
+    border: 1px solid rgba(160, 190, 255, 0.28);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 233, 168, 0.65);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 233, 168, 0.15);
+  }
+  .thumb {
+    height: 132px; display: flex; align-items: center; justify-content: center;
+    font-size: 58px;
+  }
+  .thumb.meteor { background: linear-gradient(135deg, #0b1e4b 0%, #274b8f 55%, #4a2f6b 100%); }
+  .thumb.terrain { background: linear-gradient(135deg, #0d3325 0%, #2e7d4f 55%, #7fc97f 100%); }
+  .thumb.bug { background: linear-gradient(135deg, #06231a 0%, #1d7a4a 60%, #8a5a2b 100%); }
+  .thumb.hex { background: linear-gradient(135deg, #2b1d05 0%, #8a5a12 55%, #c98f1f 100%); }
+  .thumb.lunar { background: linear-gradient(135deg, #0d1030 0%, #2c3a63 55%, #8a93b8 100%); }
+  .thumb.kassen { background: linear-gradient(135deg, #3a2c14 0%, #8a6d3b 55%, #c9a959 100%); }
+  .thumb.freeway { background: linear-gradient(135deg, #082f49 0%, #0284c7 55%, #f59e0b 100%); }
+  .thumb.realroute { background: linear-gradient(135deg, #14532d 0%, #16a34a 55%, #38bdf8 100%); }
+  .thumb.xevious { background: linear-gradient(135deg, #111827 0%, #065f46 55%, #84cc16 100%); }
+  .thumb.life3d { background: linear-gradient(135deg, #071a12 0%, #14532d 55%, #22c55e 100%); }
+  .thumb.vr { background: linear-gradient(135deg, #020617 0%, #1e1b4b 55%, #7c3aed 100%); }
+  .thumb.seifuku { background: linear-gradient(135deg, #2a0a0a 0%, #7f1d1d 55%, #d4af37 100%); }
+  .thumb.biomass { background: linear-gradient(135deg, #04150d 0%, #166534 55%, #84cc16 100%); }
+  .thumb.dino { background: linear-gradient(135deg, #1c1005 0%, #92600f 55%, #38bdf8 100%); }
+  .thumb.soon { background: linear-gradient(135deg, #1a1a26 0%, #35354a 100%); }
+  .body { padding: 16px 18px 20px; }
+  .body h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: 0.04em; }
+  .body p { margin: 0 0 14px; color: #b9cdf5; font-size: 14px; line-height: 1.8; min-height: 3.6em; }
+  .meta { display: flex; justify-content: space-between; align-items: center; }
+  .author {
+    font-size: 12px; color: #0a1230; background: #ffe9a8;
+    border-radius: 999px; padding: 3px 10px; font-weight: 700;
+  }
+  .author.gemini { background: #a8d8ff; }
+  .author.none { background: #5a6480; color: #dfe8ff; }
+  .play { color: #8fd8ff; font-weight: 700; font-size: 14px; }
+  .card.soon { pointer-events: none; opacity: 0.75; }
+  footer {
+    text-align: center; color: rgba(180, 200, 240, 0.55);
+    font-size: 12px; margin-top: 48px; line-height: 1.9;
+  }
+  footer a { color: rgba(160, 195, 255, 0.8); }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+  <header>
+    <h1>🎮 てまごりゲーム集</h1>
+    <div class="sub">T E M A G O R I&nbsp;&nbsp;G A M E S</div>
+    <p>AIと一緒に作った、小さなブラウザゲーム置き場。<br>インストール不要、そのままブラウザで遊べます。</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="https://naway0141-source.github.io/meteor-catch/">
+      <div class="thumb meteor">🌠</div>
+      <div class="body">
+        <h2>流れ星キャッチャー</h2>
+        <p>流れ星をクリックでつかまえて、星座を完成させる星空ゲーム。金色の星は高得点、流星群もやってくる。眺めるだけでもOK。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/poly-terrain/">
+      <div class="thumb terrain">🏔️</div>
+      <div class="body">
+        <h2>POLY-TERRAIN 3D</h2>
+        <p>ローポリの山岳地形を自動生成して眺めるシミュレータ。シードを変えれば景色が変わる、飛行と録画もできる眺める系。</p>
+        <div class="meta"><span class="author gemini">作：Gemini</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/bug-territory/">
+      <div class="thumb bug">🪲</div>
+      <div class="body">
+        <h2>ムシ・テリトリー</h2>
+        <p>虫が這い回る画面に線を引いて陣地を切り取る、クイックス系クラシック。火花と火の玉をかわして75%取ればクリア。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/hex-sweeper/">
+      <div class="thumb hex">⬡</div>
+      <div class="body">
+        <h2>ヘックスイーパー</h2>
+        <p>正六角形のマスでできたマインスイーパ。数字は周り6マスの地雷の数。盤面も大きな六角形、スマホは長押しで旗。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/antenna-lab/">
+      <div class="thumb soon">📡</div>
+      <div class="body">
+        <h2>アンテナ実験室</h2>
+        <p>自分で作ったアンテナの形をAIが本物の電磁界シミュレーション（openEMS／NEC2）で解析して、結果カードを返してくれる「AI設計ゲーム」。工作室で形を作って、図鑑を集めよう。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/lunar-random/">
+      <div class="thumb lunar">🌕</div>
+      <div class="body">
+        <h2>ルナーランダム</h2>
+        <p>月面ビリヤード。1面だけ長方形、2面からは台の外形が完全ランダム（曲線の壁つき）で二度と同じ形は出ない。フリーとナインボール順番モード、フリクション調整つき。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/kassen-kansen/">
+      <div class="thumb kassen">⚔️</div>
+      <div class="body">
+        <h2>合戦観戦</h2>
+        <p>ランダム生成の戦場で将たちが勝手に戦う観戦ゲーム。主人公の能力と兵数を決めたら、あとは眺めるだけ。名将・策士・脳筋・無能…将の個性と、伏兵・援軍・攻城戦がドラマを作る。</p>
+        <div class="meta"><span class="author">作：タマ（Muse）</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/turbo-freeway/">
+      <div class="thumb freeway">🏎️</div>
+      <div class="body">
+        <h2>TURBO FREEWAY 3D</h2>
+        <p>ポリゴンのコクピット視点で高速道路を駆け抜ける3Dドライビング。5km先のゴールを目指すGOAL RUSHと、貸切クルーズの2モード。ターボと自動運転つき、スマホはタッチ＆スワイプ操作。</p>
+        <div class="meta"><span class="author">作：Gemini</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/real-route-drive/">
+      <div class="thumb realroute">🗾</div>
+      <div class="body">
+        <h2>REAL ROUTE 3D DRIVE</h2>
+        <p>地名を入れると実在の道路と街並みで走れる3Dドライブ。OpenStreetMapの実データから建物の輪郭・田畑・水域を再現（風景生成はタマが手直し）。佐倉駅→印旛沼の地元プリセットつき。</p>
+        <div class="meta"><span class="author">作：Gemini／手直し：タマ</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/nebula-striker-3d-spectator/">
+      <div class="thumb xevious">🛸</div>
+      <div class="body">
+        <h2>NEBULA STRIKER 3D SPECTATOR</h2>
+        <p>往年の縦スクロールシューティングを3D化した観戦型シューティング。自機は自動で戦うので観戦に専念でき、指定座標へのピンポイント爆撃要請など観戦者ならではのサポート要素もあります。</p>
+        <div class="meta"><span class="author">作：Gemini</span><span class="play">▶ みる</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/3d-life-game/">
+      <div class="thumb life3d">🧬</div>
+      <div class="body">
+        <h2>3Dライフゲーム</h2>
+        <p>ライフゲームを3次元に拡張したセル・オートマトン。立方体セルが26近傍ルールで増殖・消滅する様子を、ルールや初期配置を変えながら回して眺める観賞系シミュレータ。</p>
+        <div class="meta"><span class="author gemini">作：Gemini</span><span class="play">▶ みる</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/vr-celestial-sphere/">
+      <div class="thumb vr">🌌</div>
+      <div class="body">
+        <h2>宇宙VR・360°全球星空シミュレータ</h2>
+        <p>ヒッパルコス衛星の実測データで約6,900星の固有運動と歳差運動を再現した全天シミュレータ。時間を±10万年まで動かして、星座の形が崩れていく様子をVRで眺められる。</p>
+        <div class="meta"><span class="author">作：Gemini</span><span class="play">▶ みる</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/seifuku-oh/">
+      <div class="thumb seifuku">👑</div>
+      <div class="body">
+        <h2>征服王 - SEIFUKU-OH Ver.3</h2>
+        <p>駒を動かして敵の側面・背後に回り込み、2d6のダイスバトルで相手の「王」を倒す戦略ボードゲーム。向きによる攻撃ボーナスと地形を使い分けて盤上の覇権を握ろう。</p>
+        <div class="meta"><span class="author">作：Gemini</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/earth-biomass-4billion-years/">
+      <div class="thumb biomass">🌍</div>
+      <div class="body">
+        <h2>地球68億年バイオマス変遷シミュレーター</h2>
+        <p>過去40億年から未来28億年まで、地球全体のバイオマス構成（Gt C）の変遷をタイムラインでたどるシミュレーター。生物量の内訳が時代とともにどう変わるかを眺められる。</p>
+        <div class="meta"><span class="author gemini">作：Gemini</span><span class="play">▶ みる</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://naway0141-source.github.io/dino-feather-dressup/">
+      <div class="thumb dino">🦖</div>
+      <div class="body">
+        <h2>恐竜羽毛着せ替えラボ</h2>
+        <p>恐竜など15種の古生物に、15種の鳥類羽毛プリセットを着せ替えて遊べるラボ。ポーズや背景も変えて、お気に入りの羽毛恐竜像を作れる。</p>
+        <div class="meta"><span class="author gemini">作：Gemini</span><span class="play">▶ あそぶ</span></div>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    てまごりゲーム集 — <a href="https://github.com/naway0141-source">github.com/naway0141-source</a><br>
+    Hosted on GitHub Pages
+  </footer>
+</main>
+
+<script>
+"use strict";
+// 背景：瞬く星＋たまに流れ星
+const cv = document.getElementById("bg");
+const cx = cv.getContext("2d");
+let W = 0, H = 0, stars = [], meteors = [];
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W; cv.height = H;
+  stars = [];
+  const n = Math.floor((W * H) / 9000);
+  for (let i = 0; i < n; i++) {
+    stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.4 + Math.random() * 1.2, p: Math.random() * 6.28, s: 0.4 + Math.random() });
+  }
+}
+window.addEventListener("resize", resize);
+resize();
+function frame(t) {
+  const g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#04061a"); g.addColorStop(1, "#0d1d42");
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  for (const s of stars) {
+    cx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 0.001 * s.s + s.p);
+    cx.fillStyle = "#eaf2ff";
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  if (Math.random() < 0.004 && meteors.length < 2) {
+    meteors.push({ x: W * (0.3 + Math.random() * 0.6), y: H * Math.random() * 0.25, vx: -(300 + Math.random() * 250), vy: 200 + Math.random() * 120, born: t });
+  }
+  meteors = meteors.filter(m => t - m.born < 1600);
+  for (const m of meteors) {
+    const dt = (t - m.born) / 1000;
+    const x = m.x + m.vx * dt, y = m.y + m.vy * dt;
+    const sp = Math.hypot(m.vx, m.vy);
+    const tx = x - (m.vx / sp) * 110, ty = y - (m.vy / sp) * 110;
+    const lg = cx.createLinearGradient(tx, ty, x, y);
+    lg.addColorStop(0, "rgba(210,230,255,0)"); lg.addColorStop(1, "rgba(210,230,255,0.9)");
+    cx.strokeStyle = lg; cx.lineWidth = 2; cx.lineCap = "round";
+    cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(x, y); cx.stroke();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
